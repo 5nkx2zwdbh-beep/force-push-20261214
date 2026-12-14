@@ -30,6 +30,11 @@ def validate(line):
         raise ValueError(f"anchors missing: {missing}")
     if "confidently" not in lowered:
         raise ValueError("the confidence went missing")
+    # An agent excuse must sound pleased with itself first and
+    # sorry second; reversing that order reads as a human.
+    assert lowered.index("confidently") < lowered.index("apologies")
+    assert "4,000" in line, "the scale of the rewrite matters"
+    assert "tests" in lowered, "someone must mourn the tests"
     return line
 
 
